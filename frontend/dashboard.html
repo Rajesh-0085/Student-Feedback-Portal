@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feedback Dashboard — Student Feedback Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="site-logo" href="index.html">
+        <span class="site-logo-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+            <path d="M6 12v5c3 3 9 3 12 0v-5" />
+          </svg>
+        </span>
+        <span>Student Feedback Portal</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <button
+          class="menu-button"
+          type="button"
+          popovertarget="site-menu"
+          popovertargetaction="toggle"
+          aria-controls="site-menu"
+        >
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+          <span>Menu</span>
+        </button>
+
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="feedback.html">Submit Feedback</a></li>
+          <li><a href="dashboard.html" aria-current="page">Feedback Dashboard</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <div class="container">
+      <header class="page-header">
+        <div>
+          <h1 class="page-title">Feedback Dashboard</h1>
+          <p class="page-subtitle">Monitor course ratings, filter submissions by subject, and inspect full student feedback.</p>
+        </div>
+        <a class="btn btn-primary" href="feedback.html">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <path d="M12 5v14M5 12h14" />
+          </svg>
+          Submit Feedback
+        </a>
+      </header>
+
+      <!-- KPI & 5-Star Rating Summary Row -->
+      <section class="stats-grid" aria-label="Feedback Statistics">
+        <article class="card-surface stat-card">
+          <div class="stat-card-top">
+            <span class="stat-label">Total Feedback</span>
+            <span class="stat-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+              </svg>
+            </span>
+          </div>
+          <div class="stat-value-row">
+            <span class="stat-value" id="total-feedback-count">0</span>
+            <span class="stat-subtext" id="total-feedback-subtext">Loading...</span>
+          </div>
+        </article>
+
+        <article class="card-surface stat-card">
+          <div class="stat-card-top">
+            <span class="stat-label">Average Rating</span>
+            <span class="stat-icon stat-icon--star" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2.5l2.93 5.94 6.56.95-4.75 4.63 1.12 6.53L12 17.46l-5.86 3.09 1.12-6.53L2.51 9.39l6.56-.95L12 2.5z" />
+              </svg>
+            </span>
+          </div>
+          <div class="stat-value-row">
+            <span class="stat-value" id="average-rating-value">0.0</span>
+            <span class="stat-subtext">/ 5.0</span>
+            <span class="rating-stars-inline" id="average-rating-stars" aria-label="0.0 out of 5 stars"></span>
+          </div>
+        </article>
+
+        <article class="card-surface rating-summary-card" aria-labelledby="rating-summary-heading">
+          <div class="rating-summary-header">
+            <h2 id="rating-summary-heading">5-Star Rating Summary</h2>
+            <span class="stat-subtext" id="five-star-share">0% 5-star</span>
+          </div>
+          <ul class="rating-bars" id="rating-bars">
+            <!-- Populated dynamically -->
+          </ul>
+        </article>
+      </section>
+
+      <!-- Search & Filter Toolbar -->
+      <section class="card-surface filter-card" aria-label="Search and Filter Feedback">
+        <search>
+          <form id="filter-form" class="filter-controls">
+            <div class="filter-field">
+              <label for="search-input">Search Feedback</label>
+              <div class="search-input-wrap">
+                <span class="search-input-icon" aria-hidden="true">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8" />
+                    <path d="m21 21-4.3-4.3" />
+                  </svg>
+                </span>
+                <input
+                  class="filter-input"
+                  type="search"
+                  id="search-input"
+                  name="search"
+                  placeholder="Search by student name or comments..."
+                  autocorrect="off"
+                  autocapitalize="none"
+                  spellcheck="false"
+                >
+              </div>
+            </div>
+
+            <div class="filter-field">
+              <label for="subject-filter">Filter by Subject</label>
+              <select class="filter-select" id="subject-filter" name="subject">
+                <option value="all">All Subjects</option>
+                <option value="Web Development">Web Development</option>
+                <option value="Data Structures & Algorithms">Data Structures &amp; Algorithms</option>
+                <option value="Database Management Systems">Database Management Systems</option>
+                <option value="Operating Systems">Operating Systems</option>
+                <option value="Computer Networks">Computer Networks</option>
+                <option value="Software Engineering">Software Engineering</option>
+                <option value="Machine Learning">Machine Learning</option>
+                <option value="Cloud Computing">Cloud Computing</option>
+              </select>
+            </div>
+
+            <button type="button" id="clear-filters-btn" class="btn btn-secondary">
+              Reset Filters
+            </button>
+          </form>
+        </search>
+      </section>
+
+      <div class="results-bar">
+        <p id="results-summary" aria-live="polite">Loading student feedback...</p>
+      </div>
+
+      <!-- Loading State -->
+      <div id="loading-state" class="loading-grid" aria-busy="true" aria-label="Loading feedback">
+        <article class="card-surface skeleton-card" aria-hidden="true">
+          <div class="skeleton-line w-40"></div>
+          <div class="skeleton-line w-65"></div>
+          <div class="skeleton-line w-90"></div>
+          <div class="skeleton-line w-75"></div>
+          <div class="skeleton-line btn-h"></div>
+        </article>
+        <article class="card-surface skeleton-card" aria-hidden="true">
+          <div class="skeleton-line w-40"></div>
+          <div class="skeleton-line w-65"></div>
+          <div class="skeleton-line w-90"></div>
+          <div class="skeleton-line w-75"></div>
+          <div class="skeleton-line btn-h"></div>
+        </article>
+        <article class="card-surface skeleton-card" aria-hidden="true">
+          <div class="skeleton-line w-40"></div>
+          <div class="skeleton-line w-65"></div>
+          <div class="skeleton-line w-90"></div>
+          <div class="skeleton-line w-75"></div>
+          <div class="skeleton-line btn-h"></div>
+        </article>
+      </div>
+
+      <!-- Empty State -->
+      <section id="empty-state" class="card-surface state-panel" aria-labelledby="empty-state-title" hidden>
+        <span class="state-icon" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+            <path d="M9.5 10h5" />
+          </svg>
+        </span>
+        <h2 id="empty-state-title">No feedback available yet</h2>
+        <p id="empty-state-message">There are no student feedback submissions matching your current view. Submit new feedback or clear your filters.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="feedback.html">Submit First Feedback</a>
+          <button type="button" id="empty-reset-btn" class="btn btn-secondary">Clear Filters</button>
+        </div>
+      </section>
+
+      <!-- Error State -->
+      <section id="error-state" class="card-surface state-panel" role="alert" aria-labelledby="error-state-title" hidden>
+        <span class="state-icon state-icon--error" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10" />
+            <line x1="12" y1="8" x2="12" y2="12" />
+            <line x1="12" y1="16" x2="12.01" y2="16" />
+          </svg>
+        </span>
+        <h2 id="error-state-title">Unable to load feedback</h2>
+        <p id="error-state-message">Something went wrong while fetching feedback records from the server. Please try again.</p>
+        <button type="button" id="retry-load-btn" class="btn btn-primary">Retry</button>
+      </section>
+
+      <!-- Feedback Cards List -->
+      <section id="feedback-list" class="feedback-grid" aria-label="Submitted Feedback List" hidden>
+        <!-- Cards rendered dynamically -->
+      </section>
+    </div>
+  </main>
+
+  <!-- Screen 3: Feedback Details Native Modal Dialog -->
+  <dialog id="feedback-details-dialog" class="details-dialog" closedby="any" aria-labelledby="details-title">
+    <header class="dialog-header">
+      <h1 id="details-title" class="dialog-title">Feedback Details</h1>
+      <button type="button" id="dialog-close-top" class="dialog-close-icon" aria-label="Close feedback details">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M18 6 6 18M6 6l12 12" />
+        </svg>
+      </button>
+    </header>
+
+    <div class="dialog-body">
+      <div class="details-meta-grid">
+        <div class="detail-item">
+          <span class="detail-label">Student Name</span>
+          <span class="detail-value" id="detail-student-name">—</span>
+        </div>
+
+        <div class="detail-item">
+          <span class="detail-label">Subject</span>
+          <div>
+            <span class="subject-badge" id="detail-subject">—</span>
+          </div>
+        </div>
+
+        <div class="detail-item">
+          <span class="detail-label">Rating</span>
+          <div class="detail-rating-wrap">
+            <span class="rating-stars-inline" id="detail-stars" aria-hidden="true"></span>
+            <span class="detail-value" id="detail-rating-text">—</span>
+          </div>
+        </div>
+
+        <div class="detail-item">
+          <span class="detail-label">Submission Date</span>
+          <time class="detail-value" id="detail-date" datetime="">—</time>
+        </div>
+      </div>
+
+      <div class="detail-comment-box">
+        <span class="detail-label">Student Comments</span>
+        <p class="detail-comment-text" id="detail-comments">—</p>
+      </div>
+    </div>
+
+    <footer class="dialog-footer">
+      <form method="dialog">
+        <button type="submit" value="close" class="btn btn-secondary" autofocus>Close</button>
+      </form>
+    </footer>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Student Feedback Portal • DInterns Full Stack Development Internship (Task 02)</p>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="feedback.html">Submit Feedback</a>
+        <a href="dashboard.html">Dashboard</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/nav.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
+
